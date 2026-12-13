@@ -27,10 +27,14 @@ services:
       JWT_SECRET: veryveryveryveryveryverysecuresecretkey123456
       JWT_EXPIRATION: 86400000
 
-     
+      # Spring AI (OpenAI) - kalitni .env faylga yozing: OPENAI_API_KEY=sk-...
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-not-set}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+
+
 
       # 🔒 SERVER UCHUN PRODUCTION SOZLAMALARI (Properties faylni o'zgartirmasdan shu yerda sozlaymiz)
-      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_SHOW_SQL: "false"
       SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL: "false"
       LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY: INFO

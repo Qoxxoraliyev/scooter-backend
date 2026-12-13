@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(
                 title = "Scooter Backend API",
                 version = "1.0.0",
-                description = "REST API for Scooter Sharing System 🚀\n\n" +
+                description = "REST API for Scooter Sharing System \n\n" +
                         "Features:\n" +
                         "- JWT Authentication\n" +
                         "- Scooter management\n" +
@@ -23,10 +23,10 @@ import org.springframework.context.annotation.Configuration;
                         "- Real-time location (Redis + WebSocket)\n" +
                         "- Admin dashboard\n\n" +
                         "Authorization:\n" +
-                        "👉 Use Bearer token: `Bearer <your_token>`",
+                        "Use Bearer token: `.....`",
                 contact = @Contact(
                         name = "Muhammadali",
-                        email = "javabackenddeveloperbro@gmail.com"
+                        email = "qoxxoraliyev.muhammadali2006@gmail.com"
                 ),
                 license = @License(
                         name = "Apache 2.0",

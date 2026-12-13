@@ -5,12 +5,16 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.openai.OpenAiChatOptions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class AiChatService {
+
+    private static final Logger log = LoggerFactory.getLogger(AiChatService.class);
 
     private final ChatModel chatModel;
 
@@ -44,6 +48,11 @@ public class AiChatService {
         );
 
         // OpenAI ga so'rov yuboramiz va matnli javobni qaytaramiz
-        return chatModel.call(prompt).getResult().getOutput().getContent();
+        try {
+            return chatModel.call(prompt).getResult().getOutput().getContent();
+        } catch (Exception e) {
+            log.error("AI so'rovida xatolik: {}", e.getMessage());
+            return "AI xizmati hozircha mavjud emas. OPENAI_API_KEY to'g'ri sozlanganini tekshiring.";
+        }
     }
 }

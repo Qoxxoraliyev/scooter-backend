@@ -4,12 +4,14 @@ import com.scooter_backend.dto.nearest.NearestScooterArgs;
 import com.scooter_backend.dto.nearest.NearestScooterResponse;
 import com.scooter_backend.enums.ScooterStatus;
 import com.scooter_backend.repository.ScooterRepository;
+import org.springframework.context.annotation.Description;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.function.Function;
 
 @Service("nearestScooterFunction")
+@Description("Berilgan latitude/longitude koordinataga eng yaqin, ishlatishga tayyor (ACTIVE) skuterni topadi: nomi, masofasi (metr) va batareya quvvati")
 public class NearestScooterService implements Function<NearestScooterArgs, NearestScooterResponse> {
 
     private final ScooterRepository scooterRepository;
@@ -38,20 +40,15 @@ public class NearestScooterService implements Function<NearestScooterArgs, Neare
         // Ro'yxat masofa bo'yicha ORDER BY qilingan, shuning uchun 0-indeksdagi eng yaqini bo'ladi
         Object[] nearestRow = results.get(0);
 
-        // Native query qaytargan SQL ustunlarining indeks bo'yicha mosligi:
-        // Diqqat: SELECT s.* orqali keladigan ustunlar tartibi jadvaldagi tartib bilan bir xil bo'ladi.
-        // Agar xatolik bo'lmasligi uchun aliaslardan o'qish xavfsizroq, lekin sodda holatda quyidagicha parse qilamiz:
 
-        Long id = ((Number) nearestRow[0]).longValue();               // s.id
-        Integer batteryLevel = ((Number) nearestRow[1]).intValue();   // s.battery_level
-        // (Sizning jadval tuzilmangizda ustunlar tartibiga qarab indekslarni tekshiring, yoki alias bering)
-        String name = (String) nearestRow[6];                         // s.name
-        String status = (String) nearestRow[7];                       // s.status
-
-        // Alias qilingan ustunlar odatda asosiy jadval ustunlaridan keyin keladi:
-        double lat = ((Number) nearestRow[nearestRow.length - 3]).doubleValue(); // loc_lat
-        double lon = ((Number) nearestRow[nearestRow.length - 2]).doubleValue(); // loc_lon
-        double distanceMeters = ((Number) nearestRow[nearestRow.length - 1]).doubleValue(); // distance
+        // Query ustunlari: id, name, battery_level, status, loc_lat, loc_lon, distance
+        Long id = ((Number) nearestRow[0]).longValue();
+        String name = (String) nearestRow[1];
+        Integer batteryLevel = ((Number) nearestRow[2]).intValue();
+        String status = (String) nearestRow[3];
+        double lat = ((Number) nearestRow[4]).doubleValue();
+        double lon = ((Number) nearestRow[5]).doubleValue();
+        double distanceMeters = ((Number) nearestRow[6]).doubleValue();
 
         return new NearestScooterResponse(
                 id,

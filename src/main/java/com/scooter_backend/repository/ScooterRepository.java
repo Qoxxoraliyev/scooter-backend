@@ -24,7 +24,7 @@ public interface ScooterRepository extends JpaRepository<Scooter, Long> {
      * Masofa metrda hisoblanadi (Yer radiusi: 6371000 metr).
      */
     @Query(value = """
-        SELECT s.*, sl.latitude as loc_lat, sl.longitude as loc_lon,
+        SELECT s.id, s.name, s.battery_level, s.status, sl.latitude as loc_lat, sl.longitude as loc_lon,
         (6371000 * acos(cos(radians(:userLat)) * cos(radians(sl.latitude)) * cos(radians(sl.longitude) - radians(:userLon)) + sin(radians(:userLat)) * sin(radians(sl.latitude)))) AS distance 
         FROM scooters s
         JOIN scooter_locations sl ON s.id = sl.scooter_id
